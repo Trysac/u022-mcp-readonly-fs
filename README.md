@@ -40,7 +40,14 @@ await server.connect(new StdioServerTransport());
 
 ## Command line
 
-`src/cli.ts` exports `run(argv, io)`, which parses the flags below and serves over stdio. It is not re-exported by the package entry point and the package declares no `bin` entry.
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js --root .
+```
+
+`dist/bin.js` serves the tools over stdio with the flags below. The `bin` field of `package.json` points at `dist/bin.js`. `run(argv, io)` is not re-exported by the package entry point.
 
 ```sh
 --root DIR            # repeatable, required
